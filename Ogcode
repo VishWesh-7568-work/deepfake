@@ -1,0 +1,343 @@
+This code is when the model is still in the center and its not moving on the scroll
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Space Grotesk', sans-serif;
+    background: #000;
+    color: #fff;
+    min-height: 100vh;
+    overflow-x: hidden;
+}
+
+.background-container {
+    background: url('Photos/Background.gif') no-repeat center center fixed;
+    background-size: cover;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -1;
+}
+
+#myVideo {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+header {
+    position: fixed;
+    top: 0;
+    width: 100%;
+    padding: 20px 40px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    z-index: 100;
+}
+
+.logo {
+    font-size: 24px;
+    font-weight: 500;
+}
+
+nav ul {
+    display: flex;
+    list-style: none;
+    gap: 40px;
+}
+
+nav a {
+    color: #fff;
+    text-decoration: none;
+    font-size: 18px;
+    transition: opacity 0.3s;
+}
+
+nav a:hover {
+    opacity: 0.7;
+}
+
+
+
+.title-container {
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 20px;
+    position: relative;
+}
+
+.title-left, .title-right {
+    font-size:100px; /* Reduced text size */
+    font-weight: 700;
+    letter-spacing: 2px;
+    z-index: 1;
+    position: relative; /* Added position relative */
+}
+
+.model-space {
+    width: 800px;  /* Increased width */
+    height: 800px; /* Increased height */
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%) scale(1.5); /* Increased scale */
+    z-index: 2;
+    /* pointer-events:none; */
+}
+
+/* Adjust model-viewer styling */
+model-viewer {
+    width: 100%;
+    height: 100%;
+    --poster-color: transparent;
+    background-color: transparent;
+    --interaction-prompt: none; /* Removes the interaction prompt */
+    --interaction-prompt-threshold: 0;
+    touch-action: none; /* Prevents touch interactions */
+    /* pointer-events: none; Prevents mouse interactions */
+   /* ... existing code ... */
+
+}
+
+.title-left {
+    margin-right: 300px; /* Increased margin */
+}
+
+.title-right {
+    margin-left: 300px; /* Increased margin */
+}
+/* Add these sty
+
+les to your existing CSS */
+
+.about-section {
+    min-height: 100vh;
+    margin-top: 15vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center; /* Center horizontally */
+    padding: 100px 20px;
+    text-align: center;
+    margin-left: auto; /* Push content to right side */
+    width: 60%; /* Adjust width as needed */
+}
+
+.about-content-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+    background: rgba(137, 125, 211, 0.1);
+    padding: 40px;
+    border-radius: 30px;
+    backdrop-filter: blur(5px);
+}
+
+.content-box {
+    background: linear-gradient(
+        to bottom,
+        rgba(137, 125, 211, 0.9) 0%,
+        rgba(70, 64, 107, 0.9) 100%
+    );
+    padding: 40px;
+    border-radius: 20px;
+    max-width: 800px;
+    margin-top: 30px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+}
+
+.content {
+    display: none;
+    font-size: 1.2rem;
+    line-height: 1.6;
+    text-align: center;
+    padding: 20px;
+}
+
+.content.active {
+    display: block;
+}
+
+/* Adjust button spacing */
+.button-group {
+    display: flex;
+    gap: 10px;
+    margin: 20px 0;
+}
+
+.category-btn {
+    background: #897DD3;
+    border: none;
+    padding: 10px 30px;
+    border-radius: 30px;
+    color: white;
+    font-size: 1.2rem;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.category-btn.active {
+    background: #897DD3;
+    box-shadow: 0 0 15px rgba(137, 125, 211, 0.5);
+}
+
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DeepFakeAI</title>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <script type="module" src="https://unpkg.com/@google/model-viewer/dist/model-viewer.min.js"></script>
+    
+    <script src="script.js"></script>
+</head>
+<body>
+    <div class="background-container">
+        <video autoplay muted loop id="myVideo">
+            <!--  gif/video here -->
+            <source src="Photos/Background.gif" type="video/mp4">
+        </video>
+    </div>
+
+    <header>
+        <div class="logo">DeepFakeAI</div>
+        <nav>
+            <ul>
+                <li><a href="#home">Home</a></li>
+                <li><a href="#about">About DF</a></li>
+                <li><a href="#threats">Threats</a></li>
+                <li><a href="#detection">Detection</a></li>
+                <li><a href="#news">News</a></li>
+                <li><a href="#resources">Resources</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <div class="title-container">
+            <div class="title-left">DEEP</div>
+            <div class="model-space">
+                <model-viewer 
+                src="Photos/soulless.glb" 
+                alt="3D Model" 
+                auto-rotate 
+                camera-controls 
+                disable-zoom
+                
+                camera-target="10 1 100">
+            </model-viewer>
+            </div>
+            <div class="title-right">FAKES</div>
+        </div>
+    </main>
+
+    
+    <!-- Add this section after your main section -->
+<section id="about" class="about-section">
+    <h1 class="about-title">About DeepFake</h1>
+    
+    <div class="about-subtitle">What is Deepfake ?</div>
+    
+    <div class="button-group">
+        <button class="category-btn active" data-category="kids">Kids</button>
+        <button class="category-btn" data-category="student">Student</button>
+        <button class="category-btn" data-category="scientist">Scientist</button>
+    </div>
+    
+    <div class="content-box">
+        <div class="content kids-content active">
+            A deepfake is like a magic trick with videos. Imagine if someone could make a video of you doing or saying something, even if you never did it. They use computers to "pretend" with your face and voice, like a digital puppet!
+        </div>
+        <div class="content student-content">
+            <!-- Add student-specific content here -->
+            A deepfake is a video, photo, or audio created using artificial intelligence (AI) that can make it look like someone is doing or saying things they never did. By learning patterns in real videos, AI can mix and swap people’s faces and voices, often making it look very realistic.
+        </div>
+        <div class="content scientist-content">
+            <!-- Add scientist-specific content here -->
+            A deepfake is a synthetic media technique generated through deep learning algorithms, primarily Generative Adversarial Networks (GANs). These models analyze real media to reconstruct facial movements and voice modulations, enabling realistic digital impersonations that can deceive viewers.
+        </div>
+    </div>
+</section>
+
+
+</body>
+</html>
+
+*****/////// this section is of javascript and 1st animation of 3D model*****??////
+document.addEventListener('DOMContentLoaded', function() {
+    // Existing button code
+    const buttons = document.querySelectorAll('.category-btn');
+    const contents = document.querySelectorAll('.content');
+
+    buttons.forEach(button => {
+        button.addEventListener('click', () => {
+            buttons.forEach(btn => btn.classList.remove('active'));
+            contents.forEach(content => content.classList.remove('active'));
+            button.classList.add('active');
+            const category = button.dataset.category;
+            document.querySelector(.${category}-content).classList.add('active');
+        });
+    });
+
+    // Add scroll animation
+    const modelSpace = document.querySelector('.model-space');
+    const aboutSection = document.querySelector('.about-section');
+    
+    window.addEventListener('scroll', () => {
+        const scrollPosition = window.scrollY;
+        const windowHeight = window.innerHeight;
+        const aboutOffset = aboutSection.offsetTop;
+        const aboutHeight = aboutSection.offsetHeight;
+        
+        // Calculate progress (0 to 1) of scroll between home and about section
+        let progress;
+        
+        if (scrollPosition <= aboutOffset) {
+            // Before about section
+            progress = Math.min(Math.max(scrollPosition / aboutOffset, 0), 1);
+        } else if (scrollPosition > aboutOffset + aboutHeight) {
+            // After about section - keep final position
+            progress = 1;
+        } else {
+            // Within about section
+            progress = 1;
+        }
+        
+        // Initial position (center)
+        const startX = 50;
+        const startY = 50;
+        const startScale = 1.5;
+
+         
+        
+        // Final position (left side)
+        const endX = 100;
+        const endY = 60;
+        const endScale = 1.0;
+
+         
+        
+        // Calculate current position
+        const currentX = startX + (endX - startX) * progress;
+        const currentY = startY + (endY - startY) * progress;
+        const currentScale = startScale + (endScale - startScale) * progress;
+        
+        // Apply transformation
+        modelSpace.style.transform = translate(-${currentX}%, -${currentY}%) scale(${currentScale});
+        
+        
+    });
+}); 
