@@ -1,4 +1,4 @@
-This code is when the model is still in the center and its not moving on the scroll
+<!-- This code is when the model is still in the center and its not moving on the scroll
 
 * {
     margin: 0;
@@ -340,4 +340,4 @@ document.addEventListener('DOMContentLoaded', function() {
         
         
     });
-}); 
+});  -->
